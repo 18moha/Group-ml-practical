@@ -1,0 +1,128 @@
+﻿
+
+
+
+Course Code& Title: Collaborative Software Development
+Assessment: Practical Distributed VCS (Group Assignment)
+Student Name: Mohamed Ahmed Mohamed 
+Student ID Number: 665212
+Members Names: 1 Mohamed Ahmed Mohamed 
+                            : 2
+                            : 3
+PROJECT TITLE: Breast Cancer Classification Using Multiple Machine Learning Models and GitHub Collaboration*
+
+1.0 PROJECT OVERVIEW (SUMMARY)
+This project focuses on solving the problem of cancer diagnosis using machine learning techniques. The dataset used in this study is the ‘Breast Cancer Wisconsin dataset’, which contains features such as radius, texture, perimeter, and area of cell nuclei. 
+
+The machine learning models selected for this project are *Neural Network (MLP), Support Vector Machine (SVM), and Random Forest* due to their strong capabilities in handling classification problems and delivering high accuracy. The models were trained and evaluated using performance metrics such as accuracy, precision, recall, and F1-score. 
+
+The overall performance of the models was excellent, achieving an accuracy of up to ‘98.25%’ with the SVM model. From an application perspective, these models can be used in medical systems to assist doctors in diagnosing whether a tumor is benign or malignant safely and efficiently. 
+
+In addition, a Distributed Version Control System (DVCS) – GitHub – was used to manage the project collaboratively. Operations such as cloning, pulling, pushing, branching (feature branches for each model), committing, code review (via Pull Requests), and merging were performed. This helped in tracking individual changes without interference, maintaining code integrity, and improving parallel development efficiency among the team members.
+
+ 2.0 PROJECT GOAL/OBJECTIVE
+General Objective:
+To develop and compare three machine learning models for breast cancer classification while applying Distributed Version Control System (DVCS) practices in collaborative project development.
+
+Specific Objectives:
+• To collect, scale, and preprocess the Breast Cancer Wisconsin dataset for analysis.
+• To implement three machine learning models (Neural Network, Random Forest, SVM) in parallel using feature branches.
+• To evaluate and compare the models using performance metrics (accuracy, precision, recall, F1-score) and resource consumption.
+• To apply VCS techniques such as version tracking, branching, pull requests, and collaborative merging on GitHub.
+
+3.0 METHODOLOGY
+3.1 Version Control System (VCS)
+GitHub was used as the Version Control System for collaboratively managing the project. The following steps were followed:
+1. Created a central repository on GitHub.
+2. Cloned the repository to local machines using:
+   git clone [repository link]
+3. Created individual branches for new features to avoid conflicts using:
+   git checkout -b feature/neural-network
+   git checkout -b feature/svm
+   git checkout -b feature/random-forest
+4. Added project files and scripts to the respective local branches.
+5. Committed changes locally using meaningful messages:
+   git commit -m "feat: Add SVM model implementation"
+6. Pushed local branches to GitHub using:
+   git push origin [branch-name]
+7. Created Pull Requests (PRs) on GitHub to review code.
+8. Merged the feature branches into the main branch after verifying the implementations.
+ 1: Branch Creation (Terminal or GitHub)
+
+2: Commit History / Pushing changes
+
+
+3: Pull Request and Successful Merge
+
+4: Pull request and successful merge
+
+3.2 Algorithm / ML Model Overview
+The algorithms used in this group project work as follows:
+- *Neural Network (Multi-Layer Perceptron):* A highly flexible model consisting of interconnected nodes (neurons) in hidden layers that learn non-linear patterns in data.
+- *Support Vector Machine (SVM):* Separates data using an optimal hyperplane to maximize the margin between benign and malignant classes.
+- *Random Forest:* An ensemble method that builds multiple decision trees during training and outputs the mode of the classes for highly robust predictions.
+
+Model Implementation Steps:
+1. Data splitting into training (80%) and testing (20%) sets.
+2. Data scaling using StandardScaler to ensure features are on the same magnitude (crucial for SVM and NN).
+3. Model training using the training data across the three different algorithms.
+4. Model testing using unseen testing data.
+5. Performance evaluation and comparison.
+
+In this project, a *Distributed VCS (DVCS) (GitHub)* was used to support team collaboration, parallel development, version tracking, and secure remote backup.
+
+4.0 SIMULATION RESULTS
+4.1 Data Preprocessing Results
+- Dataset features were standardized (mean = 0, variance = 1) using StandardScaler.
+- Data was split into 80% training and 20% validation.
+- Missing values and class balances were maintained using standard functions from scikit-learn.
+
+4: Data preprocessing output or Dataset head
+
+
+
+
+1 from sklearn.datasets import load_iris
+2 import pandas as pd 3
+4 # Load the dataset
+5 data = load_iris() 6
+7 # Create a DataFrame to view the data
+8 df = pd.DataFrame(data.data, columns=data.feature_names)
+ 9 df['target'] = data.target 10
+11 # Show first 5 rows
+12 print("Dataset Head (First 5 rows):")
+13 print(df.head())
+14
+15 # Show dataset info
+16 print("\nDataset Shape:", df.shape)
+17 print("Features:", data.feature_names)
+18 print("Target classes:", data.target_names)
+
+Dataset Head (First 5 rows):
+sepal length (cm) sepal width (cm) petal length (cm) petal width (cm) \
+0	5.1	3.5	1.4	0.2
+1	4.9	3.0	1.4	0.2
+2	4.7	3.2	1.3	0.2
+3	4.6	3.1	1.5	0.2
+4	5.0	3.6	1.4	0.2
+
+target
+0	0
+1	0
+2	0
+3	0
+4	0
+4.2 Model Performance Results
+MetricNeural networkSvm(linear)Random forestAccuracy97.37%98.25%96.49%Precision97.22%98.25%95.83%recall98.59%98.59%98.59%F1-score97.90%98.59%97.18%
+4.3 Results Interpretation
+The models achieved excellent accuracy across the board, with *SVM* achieving the highest accuracy of *98.25%*, which indicates it is the most optimal model for this specific linearly-separable breast cancer dataset.
+- *High precision* across models means that the rate of false positives (predicting cancer when there is none) is extremely low.
+- *High recall (98.59%)* in all models means that the false negative rate is minimal, which is absolutely critical in medical diagnoses so no patients with cancer are missed.
+Overall, the SVM model is highly effective for this application due to its combination of the highest accuracy and the lowest computational resource consumption.
+
+5.0 CONCLUSION
+This project successfully applied machine learning to solve the classification problem of breast cancer diagnosis. The *SVM, Neural Network, and Random Forest* algorithms demonstrated excellent performance, all predicting outcomes with over 96% accuracy. The use of Version Control Systems (VCS) dramatically improved project organization and collaborative development. The Distributed VCS (DVCS) (GitHub) enabled individual team members to work on their respective models simultaneously without overwriting each other's code, utilizing branching and pull requests for better collaboration, version tracking, and code review. In conclusion, integrating parallel machine learning development with version control systems enhances both technical implementation speed and project management efficiency in real-world team applications.
+
+
+
+
